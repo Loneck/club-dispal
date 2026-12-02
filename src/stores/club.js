@@ -47,6 +47,16 @@ function withAverages(stats) {
   return { ...s, ppg: per(s.pts), rpg: per(s.reb), apg: per(s.ast) }
 }
 
+// "@dispal", "dispal" o "https://www.instagram.com/dispal/?hl=es" → "dispal".
+// Devuelve '' si no es un usuario válido de Instagram (letras, números, punto y guion bajo).
+export function instagramHandle(value) {
+  let s = String(value || '').trim()
+  const m = s.match(/^(?:https?:\/\/)?(?:www\.)?instagram\.com\/([^/?#]+)/i)
+  if (m) s = m[1]
+  s = s.replace(/^@/, '')
+  return /^[A-Za-z0-9._]{1,30}$/.test(s) ? s : ''
+}
+
 function roundName(teamsInRound) {
   if (teamsInRound === 2) return 'Final'
   if (teamsInRound === 4) return 'Semifinales'
@@ -168,6 +178,10 @@ export const useClubStore = defineStore('club', {
       return groups
     },
     heroVariant: (s) => s.db.settings?.heroVariant || 'split',
+    // Instagram del equipo: se guarda tal como se escribió; aquí se normaliza.
+    instagramRaw: (s) => s.db.settings?.instagram || '',
+    instagramHandle() { return instagramHandle(this.instagramRaw) },
+    instagramUrl() { return this.instagramHandle ? `https://www.instagram.com/${this.instagramHandle}/` : '' },
   },
 
   actions: {
@@ -258,6 +272,11 @@ export const useClubStore = defineStore('club', {
     setHeroVariant(v) {
       if (!this.db.settings) this.db.settings = {}
       this.db.settings.heroVariant = v
+      this.persist()
+    },
+    setInstagram(v) {
+      if (!this.db.settings) this.db.settings = {}
+      this.db.settings.instagram = String(v || '').trim()
       this.persist()
     },
 

@@ -1,9 +1,11 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { useClubStore } from '@/stores/club'
 
 const route = useRoute()
 const router = useRouter()
+const store = useClubStore()
 
 const mobileOpen = ref(false)
 
@@ -52,6 +54,7 @@ function navTo(to) {
         <!-- Nav desktop -->
         <nav class="desktop-nav" style="margin-left:auto;display:flex;align-items:center;gap:2px">
           <button v-for="n in navPages" :key="n.key" :style="navStyle(n.key)" @click="navTo(n.to)">{{ n.label }}</button>
+          <a v-if="store.instagramUrl" :href="store.instagramUrl" target="_blank" rel="noopener" class="ig-btn" :aria-label="`Instagram de Dispal (@${store.instagramHandle})`" :title="`@${store.instagramHandle}`"><i class="fa-brands fa-instagram"></i></a>
         </nav>
 
         <!-- Botón hamburguesa (móvil) -->
@@ -75,6 +78,7 @@ function navTo(to) {
             :class="{ 'is-active': activeKey === n.key }"
             @click="navTo(n.to)"
           >{{ n.label }}</button>
+          <a v-if="store.instagramUrl" :href="store.instagramUrl" target="_blank" rel="noopener" class="mobile-menu__item" style="display:flex;align-items:center;gap:10px;text-decoration:none"><i class="fa-brands fa-instagram" style="font-size:17px"></i>@{{ store.instagramHandle }}</a>
         </nav>
       </transition>
     </header>
@@ -92,7 +96,10 @@ function navTo(to) {
             <div style="font-family:var(--font-family);font-size:12px;color:rgba(255,255,255,.5)">Básquetbol · Comunidad · Compromiso</div>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:14px">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <a v-if="store.instagramUrl" :href="store.instagramUrl" target="_blank" rel="noopener" class="ig-foot" :aria-label="`Instagram de Dispal (@${store.instagramHandle})`">
+            <i class="fa-brands fa-instagram" style="font-size:17px"></i>@{{ store.instagramHandle }}
+          </a>
           <button
             @click="router.push({ name: 'admin-portada' })"
             style="display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:rgba(255,255,255,.75);font-family:var(--font-family);font-weight:600;font-size:13px;padding:8px 16px;cursor:pointer"
@@ -105,6 +112,11 @@ function navTo(to) {
 
 <style scoped>
 .desktop-nav { overflow-x: auto; max-width: 100%; }
+.ig-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-left: 8px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); color: #FFD84D; font-size: 17px; flex-shrink: 0; transition: background .12s, border-color .12s; }
+.ig-btn:hover { background: rgba(255, 202, 2, .12); border-color: rgba(255, 202, 2, .45); }
+.ig-btn:focus-visible, .ig-foot:focus-visible { outline: 2px solid #FFD84D; outline-offset: 2px; }
+.ig-foot { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-family: var(--font-family); font-weight: 600; font-size: 13px; text-decoration: none; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); }
+.ig-foot:hover { border-color: rgba(255, 202, 2, .45); color: #FFD84D; }
 .desktop-nav::-webkit-scrollbar { height: 6px; }
 .desktop-nav::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18); border-radius: 999px; }
 

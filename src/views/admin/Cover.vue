@@ -36,6 +36,16 @@ const heroOptions = [
             <option v-for="o in heroOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
           </select>
         </div>
+        <div class="gv-field">
+          <label class="gv-label" for="ig">Instagram del equipo</label>
+          <input id="ig" class="gv-input" :value="store.instagramRaw" placeholder="@clubdispal o https://www.instagram.com/clubdispal/" @input="store.setInstagram($event.target.value)" />
+          <div v-if="store.instagramHandle" style="font-family:var(--font-family);font-size:12px;color:var(--fg-3);margin-top:4px">
+            <i class="fa-brands fa-instagram" style="margin-right:4px"></i>Se mostrará en el sitio como
+            <a :href="store.instagramUrl" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">@{{ store.instagramHandle }}</a>
+          </div>
+          <div v-else-if="store.instagramRaw" class="gv-helper-err" style="margin-top:4px">No parece un usuario de Instagram válido (solo letras, números, punto y guion bajo).</div>
+          <div v-else style="font-family:var(--font-family);font-size:12px;color:var(--fg-3);margin-top:4px">Déjalo vacío para no mostrar Instagram en el sitio.</div>
+        </div>
         <div style="font-family:var(--font-family);font-size:12px;color:var(--fg-3)">
           Los cambios se guardan automáticamente. Usa <strong>Publicar</strong> (arriba a la derecha) para reflejarlos en el sitio.
         </div>

@@ -17,7 +17,7 @@ el redeploy automático del hosting regenera el sitio. Git es, en la práctica, 
 - Galería.
 
 **Dashboard** (`/admin`)
-- Portada: textos del hero, y estilo del hero.
+- Portada: textos del hero, estilo del hero e Instagram del equipo (ícono en el encabezado y enlace en el pie; acepta @usuario o el enlace completo; vacío = no se muestra).
 - Jugadores, Campeonatos (tabla + partidos), Galería — todos con alta/edición/baja.
 - Botón **Publicar** que sube los cambios a Git.
 - **Excel**: descarga los datos actuales (o una plantilla vacía) y sube el archivo editado.
@@ -52,7 +52,7 @@ npm run preview  # sirve dist/ localmente
 
 ```jsonc
 {
-  "settings": { "heroVariant": "split" },
+  "settings": { "heroVariant": "split", "instagram": "@usuario o enlace" },
   "cover": { "badge", "title", "subtitle" },
   "players":     [{ "id", "name", "number", "position" }],
   "championships":[{ "id", "name", "status", "day": "Lunes..Domingo",
