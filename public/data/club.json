@@ -1,0 +1,669 @@
+{
+  "settings": {
+    "heroVariant": "split"
+  },
+  "cover": {
+    "badge": "Club de básquetbol",
+    "title": "Juega con Dispal",
+    "subtitle": "Somos el equipo adulto de básquetbol Dispal: competimos con garra y jugamos en equipo."
+  },
+  "players": [
+    {
+      "id": "pdemo01",
+      "name": "Matías Rojas",
+      "number": 4,
+      "position": "Base"
+    },
+    {
+      "id": "pdemo02",
+      "name": "Diego Fuentes",
+      "number": 7,
+      "position": "Escolta"
+    },
+    {
+      "id": "pdemo03",
+      "name": "Felipe Soto",
+      "number": 8,
+      "position": "Alero"
+    },
+    {
+      "id": "pdemo04",
+      "name": "Ignacio Muñoz",
+      "number": 10,
+      "position": "Base"
+    },
+    {
+      "id": "pdemo05",
+      "name": "Tomás Herrera",
+      "number": 11,
+      "position": "Escolta"
+    },
+    {
+      "id": "pdemo06",
+      "name": "Cristóbal Vega",
+      "number": 13,
+      "position": "Alero"
+    },
+    {
+      "id": "pdemo07",
+      "name": "Sebastián Araya",
+      "number": 15,
+      "position": "Ala-Pívot"
+    },
+    {
+      "id": "pdemo08",
+      "name": "Nicolás Pizarro",
+      "number": 21,
+      "position": "Ala-Pívot"
+    },
+    {
+      "id": "pdemo09",
+      "name": "Joaquín Castro",
+      "number": 23,
+      "position": "Pívot"
+    },
+    {
+      "id": "pdemo10",
+      "name": "Benjamín Silva",
+      "number": 33,
+      "position": "Pívot"
+    }
+  ],
+  "championships": [
+    {
+      "id": "cdemo1",
+      "name": "Liga Metropolitana",
+      "status": "En curso",
+      "pointsWin": 2,
+      "pointsLoss": 1,
+      "day": "Domingo",
+      "format": "liga",
+      "playoffTeams": 4,
+      "playoff": {},
+      "standings": [
+        {
+          "id": "sdm1",
+          "team": "Águilas",
+          "pj": 5,
+          "pg": 5,
+          "pp": 0
+        },
+        {
+          "id": "sdm2",
+          "team": "Dispal",
+          "pj": 5,
+          "pg": 4,
+          "pp": 1
+        },
+        {
+          "id": "sdm3",
+          "team": "Gladiadores",
+          "pj": 5,
+          "pg": 3,
+          "pp": 2
+        },
+        {
+          "id": "sdm4",
+          "team": "Lobos",
+          "pj": 5,
+          "pg": 2,
+          "pp": 3
+        },
+        {
+          "id": "sdm5",
+          "team": "Pumas",
+          "pj": 5,
+          "pg": 1,
+          "pp": 4
+        },
+        {
+          "id": "sdm6",
+          "team": "Titanes",
+          "pj": 5,
+          "pg": 0,
+          "pp": 5
+        }
+      ],
+      "results": [
+        {
+          "id": "rdm1",
+          "date": "2026-11-01",
+          "home": "Dispal",
+          "away": "Titanes",
+          "hs": 78,
+          "as": 55,
+          "status": "finalizado"
+        },
+        {
+          "id": "rdm2",
+          "date": "2026-11-08",
+          "home": "Lobos",
+          "away": "Dispal",
+          "hs": 61,
+          "as": 66,
+          "status": "finalizado"
+        },
+        {
+          "id": "rdm3",
+          "date": "2026-11-15",
+          "home": "Dispal",
+          "away": "Águilas",
+          "hs": 70,
+          "as": 74,
+          "status": "finalizado"
+        },
+        {
+          "id": "rdm4",
+          "date": "2026-11-22",
+          "home": "Pumas",
+          "away": "Dispal",
+          "hs": 58,
+          "as": 71,
+          "status": "finalizado"
+        },
+        {
+          "id": "rdm5",
+          "date": "2026-11-29",
+          "home": "Dispal",
+          "away": "Gladiadores",
+          "hs": 69,
+          "as": 63,
+          "status": "finalizado"
+        },
+        {
+          "id": "rdm6",
+          "date": "2026-12-06",
+          "home": "Águilas",
+          "away": "Dispal",
+          "hs": 0,
+          "as": 0,
+          "status": "programado"
+        },
+        {
+          "id": "rdm7",
+          "date": "2026-12-13",
+          "home": "Dispal",
+          "away": "Lobos",
+          "hs": 0,
+          "as": 0,
+          "status": "programado"
+        }
+      ],
+      "playerStats": {
+        "pdemo01": {
+          "pj": 5,
+          "pts": 69,
+          "reb": 17,
+          "ast": 35,
+          "stl": 11,
+          "blk": 1,
+          "tpm": 8
+        },
+        "pdemo02": {
+          "pj": 4,
+          "pts": 43,
+          "reb": 10,
+          "ast": 16,
+          "stl": 7,
+          "blk": 1,
+          "tpm": 6
+        },
+        "pdemo03": {
+          "pj": 5,
+          "pts": 38,
+          "reb": 31,
+          "ast": 12,
+          "stl": 7,
+          "blk": 2,
+          "tpm": 5
+        },
+        "pdemo04": {
+          "pj": 4,
+          "pts": 32,
+          "reb": 14,
+          "ast": 31,
+          "stl": 9,
+          "blk": 0,
+          "tpm": 7
+        },
+        "pdemo05": {
+          "pj": 5,
+          "pts": 48,
+          "reb": 13,
+          "ast": 15,
+          "stl": 9,
+          "blk": 1,
+          "tpm": 12
+        },
+        "pdemo06": {
+          "pj": 5,
+          "pts": 52,
+          "reb": 26,
+          "ast": 11,
+          "stl": 7,
+          "blk": 2,
+          "tpm": 4
+        },
+        "pdemo07": {
+          "pj": 5,
+          "pts": 54,
+          "reb": 33,
+          "ast": 9,
+          "stl": 3,
+          "blk": 5,
+          "tpm": 2
+        },
+        "pdemo08": {
+          "pj": 4,
+          "pts": 36,
+          "reb": 20,
+          "ast": 5,
+          "stl": 4,
+          "blk": 3,
+          "tpm": 1
+        },
+        "pdemo09": {
+          "pj": 5,
+          "pts": 46,
+          "reb": 47,
+          "ast": 6,
+          "stl": 3,
+          "blk": 8,
+          "tpm": 1
+        },
+        "pdemo10": {
+          "pj": 4,
+          "pts": 24,
+          "reb": 45,
+          "ast": 5,
+          "stl": 2,
+          "blk": 7,
+          "tpm": 0
+        }
+      }
+    },
+    {
+      "id": "cdemo2",
+      "name": "Torneo Sabatino Apertura",
+      "status": "En curso",
+      "pointsWin": 2,
+      "pointsLoss": 0,
+      "day": "Sábado",
+      "format": "liga_playoff",
+      "playoffTeams": 4,
+      "playoff": {},
+      "standings": [
+        {
+          "id": "sds1",
+          "team": "Cóndores",
+          "pj": 4,
+          "pg": 4,
+          "pp": 0
+        },
+        {
+          "id": "sds2",
+          "team": "Dispal",
+          "pj": 4,
+          "pg": 3,
+          "pp": 1
+        },
+        {
+          "id": "sds3",
+          "team": "Titanes",
+          "pj": 4,
+          "pg": 2,
+          "pp": 2
+        },
+        {
+          "id": "sds4",
+          "team": "Halcones",
+          "pj": 4,
+          "pg": 2,
+          "pp": 2
+        },
+        {
+          "id": "sds5",
+          "team": "Toros",
+          "pj": 4,
+          "pg": 1,
+          "pp": 3
+        },
+        {
+          "id": "sds6",
+          "team": "Pumas",
+          "pj": 4,
+          "pg": 0,
+          "pp": 4
+        }
+      ],
+      "results": [
+        {
+          "id": "rds1",
+          "date": "2026-11-07",
+          "home": "Dispal",
+          "away": "Pumas",
+          "hs": 81,
+          "as": 60,
+          "status": "finalizado"
+        },
+        {
+          "id": "rds2",
+          "date": "2026-11-14",
+          "home": "Cóndores",
+          "away": "Dispal",
+          "hs": 68,
+          "as": 64,
+          "status": "finalizado"
+        },
+        {
+          "id": "rds3",
+          "date": "2026-11-21",
+          "home": "Dispal",
+          "away": "Toros",
+          "hs": 73,
+          "as": 59,
+          "status": "finalizado"
+        },
+        {
+          "id": "rds4",
+          "date": "2026-11-28",
+          "home": "Halcones",
+          "away": "Dispal",
+          "hs": 62,
+          "as": 67,
+          "status": "finalizado"
+        },
+        {
+          "id": "rds5",
+          "date": "2026-12-05",
+          "home": "Dispal",
+          "away": "Titanes",
+          "hs": 0,
+          "as": 0,
+          "status": "programado"
+        },
+        {
+          "id": "rds6",
+          "date": "2026-12-12",
+          "home": "Dispal",
+          "away": "Cóndores",
+          "hs": 0,
+          "as": 0,
+          "status": "programado"
+        }
+      ],
+      "playerStats": {
+        "pdemo01": {
+          "pj": 3,
+          "pts": 25,
+          "reb": 6,
+          "ast": 14,
+          "stl": 5,
+          "blk": 0,
+          "tpm": 4
+        },
+        "pdemo02": {
+          "pj": 4,
+          "pts": 48,
+          "reb": 11,
+          "ast": 13,
+          "stl": 6,
+          "blk": 1,
+          "tpm": 8
+        },
+        "pdemo03": {
+          "pj": 4,
+          "pts": 48,
+          "reb": 16,
+          "ast": 9,
+          "stl": 5,
+          "blk": 2,
+          "tpm": 5
+        },
+        "pdemo04": {
+          "pj": 4,
+          "pts": 42,
+          "reb": 10,
+          "ast": 17,
+          "stl": 7,
+          "blk": 0,
+          "tpm": 6
+        },
+        "pdemo05": {
+          "pj": 3,
+          "pts": 47,
+          "reb": 10,
+          "ast": 7,
+          "stl": 6,
+          "blk": 1,
+          "tpm": 9
+        },
+        "pdemo06": {
+          "pj": 4,
+          "pts": 30,
+          "reb": 24,
+          "ast": 9,
+          "stl": 5,
+          "blk": 2,
+          "tpm": 4
+        },
+        "pdemo07": {
+          "pj": 4,
+          "pts": 32,
+          "reb": 22,
+          "ast": 6,
+          "stl": 2,
+          "blk": 4,
+          "tpm": 2
+        },
+        "pdemo08": {
+          "pj": 4,
+          "pts": 36,
+          "reb": 21,
+          "ast": 5,
+          "stl": 3,
+          "blk": 3,
+          "tpm": 2
+        },
+        "pdemo09": {
+          "pj": 4,
+          "pts": 41,
+          "reb": 45,
+          "ast": 4,
+          "stl": 3,
+          "blk": 6,
+          "tpm": 0
+        }
+      }
+    },
+    {
+      "id": "cdemo3",
+      "name": "Copa Invierno",
+      "status": "En curso",
+      "pointsWin": 2,
+      "pointsLoss": 0,
+      "day": "Miércoles",
+      "format": "liga_playoff",
+      "playoffTeams": 4,
+      "standings": [
+        {
+          "id": "sdi1",
+          "team": "Dispal",
+          "pj": 4,
+          "pg": 4,
+          "pp": 0
+        },
+        {
+          "id": "sdi2",
+          "team": "Toros",
+          "pj": 4,
+          "pg": 3,
+          "pp": 1
+        },
+        {
+          "id": "sdi3",
+          "team": "Halcones",
+          "pj": 4,
+          "pg": 2,
+          "pp": 2
+        },
+        {
+          "id": "sdi4",
+          "team": "Lobos",
+          "pj": 4,
+          "pg": 1,
+          "pp": 3
+        },
+        {
+          "id": "sdi5",
+          "team": "Pumas",
+          "pj": 4,
+          "pg": 0,
+          "pp": 4
+        }
+      ],
+      "results": [
+        {
+          "id": "rdi1",
+          "date": "2026-11-04",
+          "home": "Dispal",
+          "away": "Pumas",
+          "hs": 75,
+          "as": 52,
+          "status": "finalizado"
+        },
+        {
+          "id": "rdi2",
+          "date": "2026-11-11",
+          "home": "Halcones",
+          "away": "Dispal",
+          "hs": 60,
+          "as": 65,
+          "status": "finalizado"
+        },
+        {
+          "id": "rdi3",
+          "date": "2026-11-18",
+          "home": "Dispal",
+          "away": "Toros",
+          "hs": 70,
+          "as": 66,
+          "status": "finalizado"
+        },
+        {
+          "id": "rdi4",
+          "date": "2026-11-25",
+          "home": "Lobos",
+          "away": "Dispal",
+          "hs": 57,
+          "as": 69,
+          "status": "finalizado"
+        }
+      ],
+      "playoff": {
+        "r0m0": {
+          "date": "2026-12-02",
+          "hs": 72,
+          "as": 58,
+          "status": "finalizado",
+          "home": "Dispal",
+          "away": "Lobos",
+          "homeSeed": 1,
+          "awaySeed": 4
+        },
+        "r0m1": {
+          "date": "2026-12-02",
+          "hs": 61,
+          "as": 64,
+          "status": "finalizado",
+          "home": "Toros",
+          "away": "Halcones",
+          "homeSeed": 2,
+          "awaySeed": 3
+        },
+        "r1m0": {
+          "date": "2026-12-09",
+          "hs": 0,
+          "as": 0,
+          "status": "programado"
+        }
+      },
+      "playerStats": {
+        "pdemo01": {
+          "pj": 5,
+          "pts": 46,
+          "reb": 12,
+          "ast": 23,
+          "stl": 9,
+          "blk": 1,
+          "tpm": 8
+        },
+        "pdemo02": {
+          "pj": 5,
+          "pts": 73,
+          "reb": 13,
+          "ast": 17,
+          "stl": 9,
+          "blk": 1,
+          "tpm": 9
+        },
+        "pdemo03": {
+          "pj": 4,
+          "pts": 46,
+          "reb": 22,
+          "ast": 7,
+          "stl": 6,
+          "blk": 2,
+          "tpm": 5
+        },
+        "pdemo04": {
+          "pj": 4,
+          "pts": 37,
+          "reb": 10,
+          "ast": 23,
+          "stl": 7,
+          "blk": 0,
+          "tpm": 4
+        },
+        "pdemo05": {
+          "pj": 4,
+          "pts": 43,
+          "reb": 11,
+          "ast": 9,
+          "stl": 7,
+          "blk": 1,
+          "tpm": 6
+        },
+        "pdemo06": {
+          "pj": 5,
+          "pts": 56,
+          "reb": 20,
+          "ast": 12,
+          "stl": 5,
+          "blk": 2,
+          "tpm": 4
+        },
+        "pdemo07": {
+          "pj": 5,
+          "pts": 50,
+          "reb": 40,
+          "ast": 8,
+          "stl": 4,
+          "blk": 4,
+          "tpm": 2
+        },
+        "pdemo08": {
+          "pj": 5,
+          "pts": 56,
+          "reb": 33,
+          "ast": 5,
+          "stl": 3,
+          "blk": 5,
+          "tpm": 3
+        }
+      }
+    }
+  ],
+  "albums": [],
+  "gallery": []
+}
