@@ -529,10 +529,23 @@ export const useClubStore = defineStore('club', {
         .sort((a, b) => b.pts - a.pts || b.ppg - a.ppg || a.number - b.number)
     },
     // Estadísticas de un jugador en cada campeonato donde tenga datos.
+    // Orden: los en curso primero; dentro de cada grupo, el cargado más recientemente arriba.
     playerStatsByChampionship(playerId) {
       return this.db.championships
-        .filter((ch) => ch.playerStats && ch.playerStats[playerId])
-        .map((ch) => ({ champId: ch.id, champName: ch.name, day: ch.day || '', ...withAverages(ch.playerStats[playerId]) }))
+        .map((ch, i) => ({ ch, i }))
+        .filter(({ ch }) => ch.playerStats && ch.playerStats[playerId])
+        .sort((a, b) => (a.ch.status === 'En curso' ? 0 : 1) - (b.ch.status === 'En curso' ? 0 : 1) || b.i - a.i)
+        .map(({ ch }) => ({
+          champId: ch.id, champName: ch.name, day: ch.day || '', status: ch.status || 'En curso',
+          ...withAverages(ch.playerStats[playerId]),
+        }))
+    },
+    // Totales de toda la carrera del jugador en el club (suma de todos los campeonatos).
+    playerCareer(playerId) {
+      const rows = this.playerStatsByChampionship(playerId)
+      const sum = {}
+      STAT_FIELDS.forEach((f) => { sum[f.key] = rows.reduce((n, r) => n + r[f.key], 0) })
+      return { championships: rows.length, ...withAverages(sum) }
     },
 
     // Partidos por jugar de un torneo: fase regular + cruces de playoff con ambos equipos definidos.

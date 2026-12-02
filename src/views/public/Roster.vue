@@ -11,10 +11,8 @@ const roster = computed(() =>
     .slice()
     .sort((a, b) => a.number - b.number)
     .map((p) => {
-      const byChamp = store.playerStatsByChampionship(p.id)
-      const pj = byChamp.reduce((n, s) => n + s.pj, 0)
-      const pts = byChamp.reduce((n, s) => n + s.pts, 0)
-      return { ...p, hasStats: byChamp.length > 0, ppg: pj > 0 ? Math.round((pts / pj) * 10) / 10 : 0 }
+      const career = store.playerCareer(p.id)
+      return { ...p, hasStats: career.championships > 0, ppg: career.ppg }
     })
 )
 
@@ -22,7 +20,12 @@ const selectedId = ref(null)
 const selected = computed(() => {
   const p = store.db.players.find((x) => x.id === selectedId.value)
   if (!p) return null
-  return { ...p, rows: store.playerStatsByChampionship(p.id) }
+  return { ...p, rows: store.playerStatsByChampionship(p.id), career: store.playerCareer(p.id) }
+})
+const totalsLine = computed(() => {
+  if (!selected.value) return ''
+  const c = selected.value.career
+  return store.statFields.filter((f) => f.key !== 'pj').map((f) => `${c[f.key]} ${f.label.toLowerCase()}`).join(' · ')
 })
 </script>
 
@@ -54,7 +57,9 @@ const selected = computed(() => {
       <div v-if="!roster.length" class="gv-banner" style="border-color:var(--accent);background:var(--color-info-surface);margin-top:8px"><div class="gv-banner__icon"><i class="fa-solid fa-circle-info" style="color:var(--accent)"></i></div>Aún no hay jugadores cargados.</div>
     </section>
 
-    <!-- Ficha del jugador -->
+    <!-- Ficha del jugador. Va a <body>: la animación de entrada de la página (.dispal-up)
+         haría que el fondo "fijo" se ubique respecto del contenido y no de la pantalla. -->
+    <Teleport to="body">
     <div v-if="selected" class="gv-modal-overlay" @click="selectedId = null">
       <div class="gv-modal" style="width:min(640px, calc(100vw - 32px))" role="dialog" :aria-label="`Estadísticas de ${selected.name}`" @click.stop>
         <div class="gv-modal__header" style="background:#1E0638">
@@ -69,21 +74,46 @@ const selected = computed(() => {
         </div>
         <div class="gv-modal__body">
           <div v-if="!selected.rows.length" style="font-family:var(--font-family);color:var(--fg-3);font-size:14px">Todavía no hay estadísticas cargadas para este jugador.</div>
-          <div v-for="r in selected.rows" :key="r.champId" style="margin-bottom:16px">
-            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap">
-              <div style="font-family:var(--font-family);font-weight:700;font-size:14px;color:var(--fg-1)">{{ r.champName }}</div>
-              <span v-if="r.day" class="gv-badge" style="border-color:var(--accent);color:var(--accent)">{{ r.day }}</span>
-            </div>
+          <template v-else>
+            <!-- Resumen de la carrera -->
+            <div class="label">Carrera en Dispal</div>
             <div class="stat-grid">
-              <div class="stat hl"><div class="v">{{ r.ppg }}</div><div class="l">Pts / partido</div></div>
-              <div class="stat hl"><div class="v">{{ r.rpg }}</div><div class="l">Reb / partido</div></div>
-              <div class="stat hl"><div class="v">{{ r.apg }}</div><div class="l">Ast / partido</div></div>
-              <div v-for="f in store.statFields" :key="f.key" class="stat"><div class="v">{{ r[f.key] }}</div><div class="l">{{ f.label }}</div></div>
+              <div class="stat"><div class="v">{{ selected.career.championships }}</div><div class="l">{{ selected.career.championships === 1 ? 'Torneo' : 'Torneos' }}</div></div>
+              <div class="stat"><div class="v">{{ selected.career.pj }}</div><div class="l">Partidos</div></div>
+              <div class="stat hl"><div class="v">{{ selected.career.ppg }}</div><div class="l">Pts / partido</div></div>
+              <div class="stat hl"><div class="v">{{ selected.career.rpg }}</div><div class="l">Reb / partido</div></div>
+              <div class="stat hl"><div class="v">{{ selected.career.apg }}</div><div class="l">Ast / partido</div></div>
             </div>
-          </div>
+            <div class="totals">Totales: {{ totalsLine }}</div>
+
+            <!-- Por campeonato: una fila por torneo -->
+            <div class="label" style="margin-top:18px">Por campeonato <span style="color:var(--fg-3);font-weight:600;text-transform:none;letter-spacing:0">· {{ selected.rows.length }}</span></div>
+            <div class="by-champ" role="region" aria-label="Estadísticas por campeonato" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="first">Campeonato</th>
+                    <th v-for="f in store.statFields" :key="f.key" :title="f.label">{{ f.short }}</th>
+                    <th title="Puntos por partido">PPP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="r in selected.rows" :key="r.champId">
+                    <td class="first">
+                      <div class="champ-name">{{ r.champName }}</div>
+                      <div class="champ-meta">{{ r.day }}<template v-if="r.status !== 'En curso'"> · Finalizado</template><span v-else class="live"> · En curso</span></div>
+                    </td>
+                    <td v-for="f in store.statFields" :key="f.key">{{ r[f.key] }}</td>
+                    <td class="ppp">{{ r.ppg }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </template>
         </div>
       </div>
     </div>
+    </Teleport>
   </div>
 </template>
 
@@ -96,6 +126,22 @@ const selected = computed(() => {
 .stat .l { font-weight: 600; font-size: 11px; color: var(--fg-3); margin-top: 2px; }
 .stat.hl { background: var(--accent-subtle); border-color: transparent; }
 .stat.hl .v { color: var(--accent); }
+.label { font-family: var(--font-family); font-weight: 700; font-size: 11px; color: var(--accent); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 8px; }
+.stat-grid { margin-top: 0; }
+.totals { font-family: var(--font-family); font-size: 12px; color: var(--fg-3); margin-top: 8px; line-height: 1.5; }
+
+/* Tabla por campeonato: crece en filas; con muchos torneos se desplaza dentro de la ficha. */
+.by-champ { max-height: min(46vh, 360px); overflow: auto; border: 1px solid var(--stroke-1); border-radius: 6px; }
+.by-champ:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.by-champ table { width: 100%; min-width: 560px; border-collapse: collapse; font-family: var(--font-family); font-size: 13px; }
+.by-champ th { position: sticky; top: 0; z-index: 2; background: var(--bg-3); color: var(--fg-2); font-weight: 600; font-size: 12px; padding: 9px 6px; text-align: center; white-space: nowrap; }
+.by-champ td { padding: 9px 6px; text-align: center; color: var(--fg-2); border-top: 1px solid var(--stroke-1); background: #fff; }
+.by-champ .first { position: sticky; left: 0; z-index: 1; text-align: left; padding-left: 12px; min-width: 150px; max-width: 190px; box-shadow: 1px 0 0 var(--stroke-1); }
+.by-champ th.first { z-index: 3; }
+.champ-name { font-weight: 700; color: var(--fg-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.champ-meta { font-size: 11px; font-weight: 600; color: var(--fg-3); margin-top: 2px; }
+.champ-meta .live { color: var(--accent); }
+.by-champ .ppp { font-weight: 800; color: var(--accent); }
 @media (max-width: 860px) { .grid-4 { grid-template-columns: repeat(2, 1fr) !important; } }
 @media (max-width: 560px) { .stat-grid { grid-template-columns: repeat(3, 1fr); } }
 </style>
