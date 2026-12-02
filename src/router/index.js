@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { isChunkLoadError, reloadInto } from '@/services/staleBuild'
 
 const PublicLayout = () => import('@/views/public/PublicLayout.vue')
 const AdminLayout = () => import('@/views/admin/AdminLayout.vue')
@@ -35,6 +36,13 @@ const router = createRouter({
   scrollBehavior() {
     return { top: 0 }
   },
+})
+
+// Pestaña abierta desde antes de una publicación: la sección pedida ya no existe con ese
+// nombre de archivo. Se recarga directo en el destino (la copia de trabajo del panel vive
+// en localStorage, así que no se pierde nada).
+router.onError((err, to) => {
+  if (isChunkLoadError(err)) reloadInto(to.fullPath)
 })
 
 export default router

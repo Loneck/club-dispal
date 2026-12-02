@@ -2,6 +2,9 @@
 import { ref, computed } from 'vue'
 import { useClubStore } from '@/stores/club'
 import { downloadWorkbook, readWorkbook } from '@/services/excel'
+import { isChunkLoadError } from '@/services/staleBuild'
+
+const STALE = 'Hay una versión nueva del panel. Recarga la página (F5) e inténtalo de nuevo; tus cambios sin publicar se mantienen.'
 
 const store = useClubStore()
 
@@ -25,7 +28,7 @@ async function download(empty) {
   try {
     await downloadWorkbook(store.db, { empty })
   } catch (e) {
-    store.showToast('No se pudo generar el Excel: ' + e.message)
+    store.showToast(isChunkLoadError(e) ? STALE : 'No se pudo generar el Excel: ' + e.message)
   } finally {
     busy.value = ''
   }
@@ -46,7 +49,7 @@ async function onFile(e) {
       plan.value = null
     }
   } catch (err) {
-    readError.value = 'No se pudo leer el archivo. ¿Es un Excel (.xlsx) válido? Detalle: ' + err.message
+    readError.value = isChunkLoadError(err) ? STALE : 'No se pudo leer el archivo. ¿Es un Excel (.xlsx) válido? Detalle: ' + err.message
   } finally {
     busy.value = ''
   }
