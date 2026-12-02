@@ -20,6 +20,14 @@ el redeploy automático del hosting regenera el sitio. Git es, en la práctica, 
 - Portada: textos del hero, y estilo del hero.
 - Jugadores, Campeonatos (tabla + partidos), Galería — todos con alta/edición/baja.
 - Botón **Publicar** que sube los cambios a Git.
+- **Excel**: descarga los datos actuales (o una plantilla vacía) y sube el archivo editado.
+  Muestra una vista previa con lo que se agrega, cambia o elimina y las filas con error antes
+  de aplicar. Hojas: Jugadores, Campeonatos, Tabla, Partidos, Estadísticas. Cada hoja incluida
+  reemplaza esos datos completos; una hoja ausente no se toca. Los jugadores se reconocen por
+  dorsal y los campeonatos por nombre (así se conservan estadísticas y cruces de playoff). Las
+  reglas están en `src/services/excelPlan.js` (sin dependencias); la lectura/escritura usa
+  SheetJS desde su CDN oficial (`xlsx-0.20.3`, la versión de npm está desactualizada) y se
+  carga solo en esa sección.
 
 ## Stack
 

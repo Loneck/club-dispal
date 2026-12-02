@@ -14,6 +14,7 @@ const adminNav = [
   { name: 'admin-jugadores', label: 'Jugadores', icon: 'fa-solid fa-users' },
   { name: 'admin-campeonatos', label: 'Campeonatos', icon: 'fa-solid fa-trophy' },
   { name: 'admin-galeria', label: 'Galería', icon: 'fa-solid fa-images' },
+  { name: 'admin-excel', label: 'Excel', icon: 'fa-solid fa-file-excel' },
 ]
 
 const titles = {
@@ -21,6 +22,7 @@ const titles = {
   'admin-jugadores': 'Jugadores',
   'admin-campeonatos': 'Campeonatos',
   'admin-galeria': 'Galería',
+  'admin-excel': 'Importar / exportar Excel',
 }
 const title = computed(() => titles[route.name] || 'Administración')
 

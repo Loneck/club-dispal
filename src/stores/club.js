@@ -530,6 +530,15 @@ export const useClubStore = defineStore('club', {
       return [...regular, ...playoff]
     },
 
+    // Aplica un plan de importación desde Excel (ver services/excelPlan.js) a la copia de
+    // trabajo. Queda pendiente de "Publicar", igual que cualquier otra edición del panel.
+    applyImport(plan) {
+      if (plan.players) this.db.players = plan.players
+      if (plan.championships) this.db.championships = plan.championships
+      this.persist()
+      this.showToast('Datos del Excel aplicados. Revisa y presiona Publicar.')
+    },
+
     exportJson() {
       return JSON.stringify(this.db, null, 2)
     },

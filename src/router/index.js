@@ -24,6 +24,7 @@ const routes = [
       { path: 'jugadores', name: 'admin-jugadores', component: () => import('@/views/admin/Players.vue') },
       { path: 'campeonatos', name: 'admin-campeonatos', component: () => import('@/views/admin/AdminChampionships.vue') },
       { path: 'galeria', name: 'admin-galeria', component: () => import('@/views/admin/AdminGallery.vue') },
+      { path: 'excel', name: 'admin-excel', component: () => import('@/views/admin/AdminExcel.vue') },
     ],
   },
 ]
